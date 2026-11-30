@@ -1,6 +1,6 @@
 .founder-photo{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 31%;margin:0 0 28px;border-radius:4px;border:1px solid var(--line)}
-.founder-card:first-child .founder-photo{object-position:center 68%;transform:scale(1.08);transform-origin:center 68%}
+.founder-card:first-child .founder-photo{object-position:center 60%}
 .founder-card:nth-child(2) .founder-photo{object-position:center 2%}
 .founder-card>h2{font-size:clamp(32px,4vw,48px)}
 .founder-card>p{font-size:17px}
-@media(max-width:650px){.founder-photo{aspect-ratio:1/1;object-position:center 26%}.founder-card:first-child .founder-photo{object-position:center 58%;transform:scale(1.06);transform-origin:center 58%}.founder-card:nth-child(2) .founder-photo{object-position:center 4%}}
+@media(max-width:650px){.founder-photo{aspect-ratio:1/1;object-position:center 26%}.founder-card:first-child .founder-photo{object-position:center 52%}.founder-card:nth-child(2) .founder-photo{object-position:center 4%}}
