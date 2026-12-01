@@ -18,9 +18,9 @@
   .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,9,.72),rgba(7,8,9,.38) 46%,#070809 100%);z-index:1}
   .hero-grid{display:flex;flex-direction:column}
   .hero-grid>div{width:100%;position:relative;z-index:3}
-  .map-frame{width:calc(100% + 44px);margin-left:-22px;position:relative;z-index:2}
+  .map-frame{width:100%;max-width:100%;margin:10px 0 0;position:relative;z-index:2}
   .map-frame:before{content:"";position:absolute;z-index:-1;inset:18% 6%;background:radial-gradient(ellipse,rgba(243,106,43,.22),transparent 70%);filter:blur(24px)}
   .map-frame:after{display:none}
-  .map-frame img{position:relative;z-index:1;width:100%;transform:scale(1.05);filter:saturate(1.12) contrast(1.04)}
+  .map-frame img{position:relative;z-index:1;width:100%;transform:none;filter:saturate(1.12) contrast(1.04)}
   .map-caption{position:relative;z-index:3}
 }
