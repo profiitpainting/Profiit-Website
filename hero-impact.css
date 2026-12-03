@@ -9,8 +9,8 @@
   .map-frame{position:absolute;z-index:2;top:4%;right:-1%;bottom:4%;width:68%;margin:0;display:flex;flex-direction:column;justify-content:center}
   .map-frame:before{content:"";position:absolute;z-index:-1;inset:12% 4% 8% 10%;background:radial-gradient(ellipse at 62% 55%,rgba(243,106,43,.28),rgba(243,106,43,.09) 36%,transparent 70%);filter:blur(34px);transform:scale(1.1)}
   .map-frame:after{display:none}
-  .map-frame img{position:relative;z-index:1;width:100%;transform:scale(1.05);transform-origin:center;filter:saturate(1.2) contrast(1.12) brightness(1.06) drop-shadow(0 35px 75px rgba(0,0,0,.58));opacity:.97}
-  .map-caption{position:absolute;right:2%;bottom:1%;width:66%;margin:0;padding:16px 0 0;background:linear-gradient(90deg,transparent,rgba(7,8,9,.8));font-size:13px;z-index:3}
+  .project-map{transform:scale(1.04);transform-origin:center}
+  .map-caption{position:absolute;right:1%;bottom:0;width:74%;margin:0;padding:15px 0 0;font-size:12px;z-index:3}
 }
 @media(max-width:950px){
   .hero{position:relative;overflow:hidden;isolation:isolate}
@@ -21,6 +21,39 @@
   .map-frame{width:100%;max-width:100%;margin:10px 0 0;position:relative;z-index:2}
   .map-frame:before{content:"";position:absolute;z-index:-1;inset:18% 6%;background:radial-gradient(ellipse,rgba(243,106,43,.22),transparent 70%);filter:blur(24px)}
   .map-frame:after{display:none}
-  .map-frame img{position:relative;z-index:1;width:100%;transform:none;filter:saturate(1.12) contrast(1.04)}
   .map-caption{position:relative;z-index:3}
+}
+
+.project-map{position:relative;z-index:1;width:100%;filter:drop-shadow(0 28px 55px rgba(0,0,0,.56))}
+.project-map svg{display:block;width:100%;height:auto;overflow:visible}
+.map-loading{min-height:320px;display:grid;place-items:center;color:#d7d9dc}
+.map-state{fill:#24272b;stroke:#51555b;stroke-width:1.25;vector-effect:non-scaling-stroke}
+.map-state.is-highlighted{fill:#8b4227;stroke:#c36a42}
+.state-initial{fill:#fff;font:800 15px/1 Arial,sans-serif;text-anchor:middle;dominant-baseline:central;letter-spacing:.04em;text-shadow:0 2px 5px #050607;pointer-events:none}
+.state-initial.callout{fill:#fff;font-size:14px;text-anchor:start}
+.state-leader{fill:none;stroke:#f0a27d;stroke-width:1.35;vector-effect:non-scaling-stroke;pointer-events:none}
+.market-pin{cursor:pointer;outline:none}
+.pin-hit{fill:transparent;pointer-events:all}
+.pin-shape{fill:#f36a2b;stroke:#ffd2bd;stroke-width:1.35;filter:url(#pin-glow);vector-effect:non-scaling-stroke}
+.pin-center{fill:#fff;stroke:#fff4ed;stroke-width:1}
+.market-pin:focus .pin-shape,.market-pin:hover .pin-shape{fill:#ff7b3d;stroke:#fff;stroke-width:2}
+.map-tooltip{position:absolute;z-index:8;transform:translate(-50%,-100%);padding:7px 10px;border:1px solid rgba(243,106,43,.75);border-radius:5px;background:rgba(6,7,8,.96);box-shadow:0 8px 24px rgba(0,0,0,.45);color:#fff;font:700 12px/1.2 Arial,sans-serif;white-space:nowrap;pointer-events:none}
+.map-legend{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex-wrap:wrap;color:#e6e7e8}
+.map-legend span{display:inline-flex;align-items:center;gap:7px}
+.map-legend .map-count{flex-basis:100%;justify-content:flex-end;color:#aeb1b5;font-size:11px}
+.legend-state{width:21px;height:13px;background:#8b4227;border:1px solid #c36a42}
+.legend-pin{position:relative;width:12px;height:12px;border-radius:50% 50% 50% 0;background:#f36a2b;transform:rotate(-45deg);box-shadow:0 0 10px rgba(243,106,43,.75)}
+.legend-pin:after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;left:4px;top:4px}
+@media(max-width:950px){
+  .project-map{transform:none;margin-inline:auto}
+  .map-legend{flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:10px 16px;padding:8px 2px 0;font-size:11px}
+  .map-legend span{flex:0 1 auto}
+  .map-legend .map-count{justify-content:flex-start;flex:1 0 100%}
+  .state-initial{font-size:18px}
+  .state-initial.callout{font-size:17px}
+}
+@media(max-width:430px){
+  .map-frame{margin-inline:-4px;width:calc(100% + 8px)}
+  .project-map svg{min-height:255px}
+  .map-legend{padding-inline:8px}
 }

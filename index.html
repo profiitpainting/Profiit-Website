@@ -9,6 +9,10 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="hero-impact.css">
   <link rel="stylesheet" href="mobile.css">
+  <script src="assets/d3.min.js" defer></script>
+  <script src="assets/topojson-client.min.js" defer></script>
+  <script src="project-map-data.js" defer></script>
+  <script src="project-map.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -28,8 +32,14 @@
           <div class="actions"><a class="btn primary" href="contact.html">Discuss Your Project</a><a class="btn" href="vision.html">Explore Our Approach</a></div>
         </div>
         <figure class="map-frame">
-          <img src="assets/profiit-us-map-cutout-v3.png" alt="Map showing PROFiiT commercial painting project experience across 12 states, with busiest project markets highlighted">
-          <figcaption class="map-caption"><span>Commercial painting experience across 12 states</span><span>Project experience shown—not a claim of current offices in every market</span></figcaption>
+          <div id="project-map" class="project-map" aria-label="Interactive map of PROFiiT project experience and major markets">
+            <p class="map-loading">Loading project map…</p>
+          </div>
+          <figcaption class="map-caption map-legend">
+            <span><i class="legend-state" aria-hidden="true"></i>Shaded states — States with project experience</span>
+            <span><i class="legend-pin" aria-hidden="true"></i>Glowing orange pins — Major markets</span>
+            <span class="map-count">Commercial painting experience across <strong id="state-count">15</strong> states</span>
+          </figcaption>
         </figure>
       </div>
     </section>
